@@ -1,1 +1,38 @@
-node_modules
+# Dependências
+/node_modules/
+
+# Build
+/dist/
+/out-tsc/
+/coverage/
+
+# Cache do Angular e ferramentas
+/.angular/
+/.cache/
+/.parcel-cache/
+/.vite/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Arquivos de ambiente local
+.env
+.env.*
+!.env.example
+
+# IDEs e sistema operacional
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.DS_Store
+Thumbs.db
+
+# Arquivos temporários
+*.log
+*.tmp
+*.swp
+*.swo

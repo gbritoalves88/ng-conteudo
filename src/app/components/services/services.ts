@@ -1,13 +1,92 @@
-import {Component,signal} from '@angular/core';
-@Component({selector:'app-services',standalone:true,templateUrl:'./services.html',styleUrl:'./services.scss'})
-export class ServicesComponent{
-protected expanded=signal<number|null>(null);
-protected readonly services=[
-{number:'01',title:'Vídeos avulsos',description:'Vídeos para apresentar sua empresa, produtos ou serviços.',detail:'Da ideia à entrega: desenvolvemos o roteiro, organizamos a gravação e fazemos a edição para você publicar nas suas redes.'},
-{number:'02',title:'Social media',description:'Planejamento e produção de conteúdo para suas redes sociais.',detail:'Pensamos na comunicação da sua marca, planejamos os temas e produzimos conteúdos para manter suas redes ativas e alinhadas aos seus objetivos.'},
-{number:'03',title:'Edição de vídeos',description:'Você grava. A gente transforma o material em um vídeo pronto.',detail:'Recebemos seus arquivos, entendemos a proposta e cuidamos dos cortes, ritmo, trilha, textos e finalização.'},
-{number:'04',title:'Storymaker',description:'Os melhores momentos do seu evento, compartilhados em tempo real.',detail:'Acompanhamos seu evento, registramos os momentos importantes e publicamos stories. Depois, você também recebe um vídeo com os destaques.'},
-{number:'05',title:'Criação de conteúdo',description:'Uma boa história para transformar seus materiais em divulgação.',detail:'Criamos roteiro e narrativa a partir das suas fotos e vídeos, editando tudo em um conteúdo pensado para comunicar sua marca.'}
-];
-protected toggle(index:number):void{this.expanded.update(value=>value===index?null:index)}
+
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-services',
+  standalone: true,
+  templateUrl: './services.html',
+  styleUrl: './services.scss'
+})
+export class ServicesComponent {
+  protected readonly services = [
+    {
+      number: '01',
+      category: 'Produção audiovisual',
+      title: 'Pacote Vídeos',
+      description:
+        'Uma produção completa para registrar seu evento e contar a história da sua marca.',
+      image:
+        'https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1000&q=85',
+      imageAlt: 'Câmera profissional durante uma gravação',
+      deliverables: [
+        '5h30 de captação',
+        'Documento com todo o planejamento das gravações',
+        '1 vídeo geral do evento simples',
+        '1 vídeo sobre a marca',
+        '1 vídeo com entrevistas'
+      ]
+    },
+    {
+      number: '02',
+      category: 'Estratégia e comunicação',
+      title: 'Social Media',
+      description:
+        'Planejamento e produção de conteúdo estratégico para suas redes sociais.',
+      image:
+        'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1000&q=85',
+      imageAlt: 'Celular utilizado para criação de conteúdo digital',
+      deliverables: [
+        'Planejamento de conteúdo',
+        'Criação de roteiro',
+        'Captação e edição dos vídeos',
+        'Calendário de publicações'
+      ]
+    },
+    {
+      number: '03',
+      category: 'Pós-produção',
+      title: 'Edição de Vídeos',
+      description:
+        'Transformamos suas gravações em vídeos dinâmicos, envolventes e prontos para publicar.',
+      image:
+        'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85',
+      imageAlt: 'Notebook utilizado em processo de edição',
+      deliverables: [
+        'Edição profissional',
+        'Cortes e ajustes de ritmo',
+        'Trilhas, textos e legendas',
+        'Entrega pronta para publicação'
+      ]
+    },
+    {
+      number: '04',
+      category: 'Cobertura de eventos',
+      title: 'Storymaker',
+      description:
+        'Registros e publicações de stories em tempo real, com os melhores momentos do seu evento.',
+      image:
+        'https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1000&q=85',
+      imageAlt: 'Público registrando um evento com celulares',
+      deliverables: [
+        'Cobertura do evento',
+        'Stories em tempo real',
+        'Vídeo com os destaques'
+      ]
+    },
+    {
+      number: '05',
+      category: 'Criação e produção',
+      title: 'Criação de Conteúdo',
+      description:
+        'Desenvolvimento completo de conteúdo em vídeo, da ideia à publicação.',
+      image:
+        'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=85',
+      imageAlt: 'Caderno com anotações e planejamento de ideias',
+      deliverables: [
+        'Criação de roteiro e narrativa',
+        'Produção e edição',
+        'Conteúdo personalizado para sua marca'
+      ]
+    }
+  ];
 }

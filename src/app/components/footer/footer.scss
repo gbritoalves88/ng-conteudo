@@ -1,1 +1,125 @@
-.footer{border-top:1px solid var(--line);background:var(--cream)}.footer-inner{min-height:95px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:9px;text-decoration:none}.brand-mark{width:31px;height:31px;border:1px solid var(--clay);border-radius:50%;display:grid;place-items:center;color:var(--clay);font:600 11px var(--font-display)}.brand-name{font:500 18px var(--font-display)}.brand-name span{color:var(--clay)}.copyright,.back-top{font-size:10px;color:var(--muted)}.back-top{text-decoration:none}.back-top:hover{color:var(--clay)}@media(max-width:600px){.footer-inner{padding-top:22px;padding-bottom:22px;flex-wrap:wrap}.copyright{order:3;width:100%}}
+
+.footer {
+  position: relative;
+  overflow: hidden;
+  padding: 32px 0 20px;
+  background: var(--gradient-soft);
+  border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: 20px;
+}
+
+/* LOGO */
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.footer-brand img {
+  display: block;
+  width: 150px;
+  max-height: 48px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* MENSAGEM */
+
+.footer-message {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* VOLTAR AO TOPO */
+
+.back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.back-top span {
+  font-size: 17px;
+  transition: transform 0.2s ease;
+}
+
+.back-top:hover {
+  color: var(--red-dark);
+}
+
+.back-top:hover span {
+  transform: translateY(-3px);
+}
+
+/* RODAPÉ INFERIOR */
+
+.footer-bottom {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 18px;
+  margin-top: 10px;
+  border-top: 1px solid rgba(213, 29, 11, 0.15);
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* TABLETS E CELULARES */
+
+@media (max-width: 700px) {
+  .footer {
+    padding-top: 27px;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+  }
+
+  .footer-brand img {
+    width: 135px;
+    max-height: 44px;
+  }
+
+  .footer-message {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .back-top {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .footer-bottom {
+    grid-column: 1 / -1;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .footer-brand img {
+    width: 120px;
+  }
+}

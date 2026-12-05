@@ -1,44 +1,38 @@
-# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+# Dependências
+/node_modules/
 
-# Compiled output
-/dist
-/tmp
-/out-tsc
-/bazel-out
+# Build
+/dist/
+/out-tsc/
+/coverage/
 
-# Node
-/node_modules
-npm-debug.log
-yarn-error.log
+# Cache do Angular e ferramentas
+/.angular/
+/.cache/
+/.parcel-cache/
+/.vite/
 
-# IDEs and editors
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Arquivos de ambiente local
+.env
+.env.*
+!.env.example
+
+# IDEs e sistema operacional
 .idea/
-.project
-.classpath
-.c9/
-*.launch
-.settings/
-*.sublime-workspace
-
-# Visual Studio Code
 .vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
 !.vscode/extensions.json
-!.vscode/mcp.json
-.history/*
-
-# Miscellaneous
-/.angular/cache
-.sass-cache/
-/connect.lock
-/coverage
-/libpeerconnection.log
-testem.log
-/typings
-__screenshots__/
-
-# System files
+!.vscode/launch.json
+!.vscode/tasks.json
 .DS_Store
 Thumbs.db
+
+# Arquivos temporários
+*.log
+*.tmp
+*.swp
+*.swo

@@ -1,1 +1,75 @@
-/* You can add global styles to this file, and also import other style files */
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap');
+
+:root {
+  --cream: #fff4e5;
+  --paper: #fffaf2;
+  --yellow: #ffc45e;
+  --orange: #ff6a0a;
+  --red: #d51d0b;
+  --red-dark: #a90e08;
+  --ink: #292929;
+  --muted: #55504c;
+  --line: #f3dfc7;
+
+  --font-body: 'DM Sans', sans-serif;
+  --font-display: 'Oswald', sans-serif;
+  --font-script: 'Caveat', cursive;
+
+  --gradient-main: linear-gradient(
+    110deg,
+    #ffd17a 0%,
+    #ff8a16 48%,
+    #e9270b 100%
+  );
+
+  --gradient-soft: linear-gradient(
+    110deg,
+    #fff5e7 0%,
+    #ffe6c2 52%,
+    #ffb24c 100%
+  );
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+.section-wrap {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-left: 28px;
+  padding-right: 28px;
+}
+
+::selection {
+  background: var(--orange);
+  color: white;
+}

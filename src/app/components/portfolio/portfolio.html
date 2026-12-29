@@ -7,7 +7,7 @@
         <p>Veja exemplos do que a NG faz em cada serviço.</p>
       </div>
 
-      <div class="portfolio-arrows">
+      <div class="portfolio-arrows" [hidden]="atStart() && atEnd()">
         <button
           type="button"
           aria-label="Ver trabalhos anteriores"

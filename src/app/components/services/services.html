@@ -25,20 +25,65 @@
           <div class="service-text">
             <span class="service-category">{{ service.category }}</span>
 
-            <h3>{{ service.title }}</h3>
+            <h3>
+              @if (service.icon) {
+                <span class="service-icon" aria-hidden="true">{{ service.icon }}</span>
+              }
+              {{ service.title }}
+            </h3>
+
+            @if (service.question) {
+              <p class="service-question">{{ service.question }}</p>
+            }
 
             <p class="service-description">
               {{ service.description }}
             </p>
 
-            <ul>
-              @for (item of service.deliverables; track item) {
-                <li>{{ item }}</li>
-              }
-            </ul>
+            @if (service.deliverables) {
+              <ul>
+                @for (item of service.deliverables; track item) {
+                  <li>{{ item }}</li>
+                }
+              </ul>
+            }
+
+            <a
+              class="service-link"
+              href="#contato"
+              [attr.aria-label]="'Saiba mais sobre ' + service.title"
+            >
+              Saiba mais <span aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
       </article>
     }
+
+    <article class="service-custom">
+      <h3>
+        <span class="service-icon" aria-hidden="true">✨</span>
+        Monte seu serviço
+      </h3>
+
+      <p class="service-question">
+        Tem uma ideia diferente ou precisa de um serviço que não encontrou aqui?
+      </p>
+
+      <p>
+        Cada projeto tem suas particularidades! Por isso, também desenvolvemos
+        soluções personalizadas de acordo com suas necessidades, seus objetivos
+        e as demandas da sua marca.
+      </p>
+
+      <p>
+        Conte sua ideia para nós e vamos construir juntos uma solução sob medida
+        para você.
+      </p>
+
+      <a class="service-custom-button" href="#contato">
+        Vamos conversar <span aria-hidden="true">→</span>
+      </a>
+    </article>
   </div>
 </section>

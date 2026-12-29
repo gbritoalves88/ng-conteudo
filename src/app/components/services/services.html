@@ -32,21 +32,11 @@
               {{ service.title }}
             </h3>
 
-            @if (service.question) {
-              <p class="service-question">{{ service.question }}</p>
-            }
+            <p class="service-question">{{ service.question }}</p>
 
             <p class="service-description">
               {{ service.description }}
             </p>
-
-            @if (service.deliverables) {
-              <ul>
-                @for (item of service.deliverables; track item) {
-                  <li>{{ item }}</li>
-                }
-              </ul>
-            }
 
             <a
               class="service-link"

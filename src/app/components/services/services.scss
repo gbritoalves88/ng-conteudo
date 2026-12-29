@@ -135,32 +135,6 @@
   line-height: 1.65;
 }
 
-.service-text ul {
-  display: grid;
-  gap: 5px;
-  margin: 0;
-  padding: 0 0 0 18px;
-  color: var(--ink);
-  font-size: 13px;
-  line-height: 1.45;
-  list-style: none;
-}
-
-.service-text li {
-  position: relative;
-}
-
-.service-text li::before {
-  content: '';
-  position: absolute;
-  top: 7px;
-  left: -16px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--orange);
-}
-
 .service-icon {
   font-size: 0.75em;
 }
@@ -280,8 +254,7 @@
     font-size: 30px;
   }
 
-  .service-description,
-  .service-text ul {
+  .service-description {
     font-size: 12px;
   }
 }

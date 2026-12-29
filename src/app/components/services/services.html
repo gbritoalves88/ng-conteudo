@@ -20,7 +20,7 @@
               @if (service.icon) {
                 <span class="service-icon" aria-hidden="true">{{ service.icon }}</span>
               }
-              {{ service.title }}
+              {{ service.title.slice(0, -service.titleAccent.length) }}<span class="title-accent">{{ service.titleAccent }}</span>
             </h3>
 
             <p class="service-question">{{ service.question }}</p>
@@ -43,8 +43,7 @@
 
     <article class="service-custom">
       <h3>
-        <span class="service-icon" aria-hidden="true">✨</span>
-        Monte seu serviço
+        Monte seu <span class="title-accent">serviço</span>
       </h3>
 
       <p class="service-question">

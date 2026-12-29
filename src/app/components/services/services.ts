@@ -6,6 +6,8 @@ interface Service {
   category: string;
   icon?: string;
   title: string;
+  /** Final do título, destacado em laranja. */
+  titleAccent: string;
   question: string;
   description: string;
   image: string;
@@ -24,6 +26,7 @@ export class ServicesComponent {
       number: '01',
       category: 'Cobertura de eventos',
       title: 'Storymaker',
+      titleAccent: 'maker',
       question:
         'Vai participar de um evento e quer mostrar tudo o que está acontecendo em tempo real nas suas redes sociais?',
       description:
@@ -35,6 +38,7 @@ export class ServicesComponent {
       number: '02',
       category: 'Produção audiovisual',
       title: 'Vídeos Estratégicos',
+      titleAccent: 'Estratégicos',
       question:
         'Quer produzir vídeos para divulgar sua empresa, seus produtos, seus eventos ou serviços?',
       description:
@@ -47,6 +51,7 @@ export class ServicesComponent {
       category: 'Estratégia e comunicação',
       icon: '',
       title: 'Social Media',
+      titleAccent: 'Media',
       question:
         'Sua empresa precisa estar nas redes sociais, mas você não tem tempo para cuidar de tudo?',
       description:
@@ -59,6 +64,7 @@ export class ServicesComponent {
       category: 'Criação e produção',
       icon: '',
       title: 'Criação de Conteúdo Estratégico',
+      titleAccent: 'Estratégico',
       question:
         'Você tem vídeos, mas não sabe como transformá-los em um conteúdo que chame a atenção para divulgar o seu evento ou marca?',
       description:
@@ -71,6 +77,7 @@ export class ServicesComponent {
       category: 'Pós-produção',
       icon: '',
       title: 'Edição de Vídeos',
+      titleAccent: 'Vídeos',
       question:
         'Você já gravou seus vídeos, mas precisa de alguém para editar?',
       description:

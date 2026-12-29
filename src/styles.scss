@@ -74,6 +74,11 @@ img {
   letter-spacing: 1.6px;
 }
 
+/* Final dos títulos em laranja, igual em todas as seções. */
+.title-accent {
+  color: var(--orange);
+}
+
 ::selection {
   background: var(--orange);
   color: white;

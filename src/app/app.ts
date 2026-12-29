@@ -1,10 +1,32 @@
-import { Component } from '@angular/core';
-import { HeaderComponent } from './components/header/header';
-import { HeroComponent } from './components/hero/hero';
-import { ServicesComponent } from './components/services/services';
-import { PortfolioComponent } from './components/portfolio/portfolio';
-import { AboutComponent } from './components/about/about';
-import { ContactComponent } from './components/contact/contact';
+import { ViewportScroller } from '@angular/common';
+import { Component, inject } from '@angular/core';
+import { NavigationStart, Router, RouterOutlet, Scroll } from '@angular/router';
 import { FooterComponent } from './components/footer/footer';
-@Component({ selector:'app-root', standalone:true, imports:[HeaderComponent,HeroComponent,ServicesComponent,PortfolioComponent,AboutComponent,ContactComponent,FooterComponent], templateUrl:'./app.html', styleUrl:'./app.scss' })
-export class App {}
+import { HeaderComponent } from './components/header/header';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [HeaderComponent, FooterComponent, RouterOutlet],
+  templateUrl: './app.html',
+  styleUrl: './app.scss'
+})
+export class App {
+  constructor() {
+    const router = inject(Router);
+    const root = document.documentElement;
+    const path = (url: string) => url.split(/[?#]/)[0];
+
+    // Mesmo respiro do scroll-padding-top em styles.scss.
+    inject(ViewportScroller).setOffset([0, 90]);
+
+    // A rolagem suave vale dentro da página; ao trocar de página, ela abre já no lugar certo.
+    router.events.subscribe(event => {
+      if (event instanceof NavigationStart && path(event.url) !== path(router.url)) {
+        root.style.scrollBehavior = 'auto';
+      } else if (event instanceof Scroll) {
+        setTimeout(() => (root.style.scrollBehavior = ''));
+      }
+    });
+  }
+}

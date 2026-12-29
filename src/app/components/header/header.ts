@@ -1,3 +1,4 @@
 import {Component,signal} from '@angular/core';
-@Component({selector:'app-header',standalone:true,templateUrl:'./header.html',styleUrl:'./header.scss'})
+import {RouterLink} from '@angular/router';
+@Component({selector:'app-header',standalone:true,imports:[RouterLink],templateUrl:'./header.html',styleUrl:'./header.scss'})
 export class HeaderComponent{protected menuOpen=signal(false);protected closeMenu():void{this.menuOpen.set(false)}}

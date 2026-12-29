@@ -31,7 +31,7 @@
 
             <a
               class="service-link"
-              href="#contato"
+              [routerLink]="['/servicos', service.slug]"
               [attr.aria-label]="'Saiba mais sobre ' + service.title"
             >
               Saiba mais <span aria-hidden="true">→</span>
@@ -61,7 +61,7 @@
         para você.
       </p>
 
-      <a class="service-custom-button" href="#contato">
+      <a class="service-custom-button" routerLink="/" fragment="contato">
         Vamos conversar <span aria-hidden="true">→</span>
       </a>
     </article>

@@ -1,0 +1,58 @@
+<section class="intro section-wrap">
+  <a class="back" routerLink="/" fragment="servicos">
+    <span aria-hidden="true">←</span> Todos os serviços
+  </a>
+
+  <div class="intro-grid">
+    <div class="intro-text">
+      <span class="category">{{ service().category }}</span>
+      <h1>
+        {{ service().title.slice(0, -service().titleAccent.length) }}<span class="title-accent">{{ service().titleAccent }}</span>
+      </h1>
+      <p class="question">{{ service().question }}</p>
+      <p>{{ service().description }}</p>
+      <a class="button" [routerLink]="[]" fragment="contato">
+        Vamos conversar <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="photo">
+      <img [src]="service().image" [alt]="service().imageAlt" />
+    </div>
+  </div>
+</section>
+
+<section class="steps section-wrap">
+  <h2>Como <span class="title-accent">funciona</span></h2>
+  <ol>
+    @for (step of service().steps; track step.title) {
+      <li>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.text }}</p>
+      </li>
+    }
+  </ol>
+</section>
+
+<section class="ideal section-wrap">
+  <h2>Este serviço é <span class="title-accent">para você que</span></h2>
+  <ul>
+    @for (item of service().idealFor; track item) {
+      <li>{{ item }}</li>
+    }
+  </ul>
+</section>
+
+<section class="others section-wrap">
+  <h2>Conheça os outros <span class="title-accent">serviços</span></h2>
+  <div class="others-grid">
+    @for (other of others(); track other.slug) {
+      <a [routerLink]="['/servicos', other.slug]">
+        <img [src]="other.image" alt="" />
+        <span>{{ other.title }}</span>
+      </a>
+    }
+  </div>
+</section>
+
+<app-contact />

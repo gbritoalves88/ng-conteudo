@@ -1,6 +1,18 @@
 
 import { Component } from '@angular/core';
 
+interface Service {
+  number: string;
+  category: string;
+  icon?: string;
+  title: string;
+  question?: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  deliverables?: string[];
+}
+
 @Component({
   selector: 'app-services',
   standalone: true,
@@ -8,16 +20,26 @@ import { Component } from '@angular/core';
   styleUrl: './services.scss'
 })
 export class ServicesComponent {
-  protected readonly services = [
+  protected readonly services: Service[] = [
     {
       number: '01',
+      category: 'Cobertura de eventos',
+      title: 'Storymaker',
+      question:
+        'Vai participar de um evento e quer mostrar tudo o que está acontecendo em tempo real nas suas redes sociais?',
+      description:
+        'Nós acompanhamos você, sua marca ou seu evento, registrando os melhores momentos e publicando stories em tempo real. Depois, você ainda recebe um vídeo com os destaques da experiência.',
+      image: 'assets/imagens/servicos/storymaker.jpg',
+      imageAlt: 'Pessoa filmando um evento com o celular'
+    },
+    {
+      number: '02',
       category: 'Produção audiovisual',
-      title: 'Pacote Vídeos',
+      title: 'Vídeos Estratégicos',
       description:
         'Uma produção completa para registrar seu evento e contar a história da sua marca.',
-      image:
-        'https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1000&q=85',
-      imageAlt: 'Câmera profissional durante uma gravação',
+      image: 'assets/imagens/servicos/videos-estrategicos.jpg',
+      imageAlt: 'Dentista gravando um vídeo com o celular no tripé',
       deliverables: [
         '5h30 de captação',
         'Documento com todo o planejamento das gravações',
@@ -27,14 +49,13 @@ export class ServicesComponent {
       ]
     },
     {
-      number: '02',
+      number: '03',
       category: 'Estratégia e comunicação',
       title: 'Social Media',
       description:
         'Planejamento e produção de conteúdo estratégico para suas redes sociais.',
-      image:
-        'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1000&q=85',
-      imageAlt: 'Celular utilizado para criação de conteúdo digital',
+      image: 'assets/imagens/servicos/social-media.jpg',
+      imageAlt: 'Notebook com calendário de publicações e celular com um perfil de rede social',
       deliverables: [
         'Planejamento de conteúdo',
         'Criação de roteiro',
@@ -43,50 +64,28 @@ export class ServicesComponent {
       ]
     },
     {
-      number: '03',
-      category: 'Pós-produção',
-      title: 'Edição de Vídeos',
-      description:
-        'Transformamos suas gravações em vídeos dinâmicos, envolventes e prontos para publicar.',
-      image:
-        'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85',
-      imageAlt: 'Notebook utilizado em processo de edição',
-      deliverables: [
-        'Edição profissional',
-        'Cortes e ajustes de ritmo',
-        'Trilhas, textos e legendas',
-        'Entrega pronta para publicação'
-      ]
-    },
-    {
       number: '04',
-      category: 'Cobertura de eventos',
-      title: 'Storymaker',
+      category: 'Criação e produção',
+      icon: '🎬',
+      title: 'Criação de Conteúdo Estratégico',
+      question:
+        'Você tem vídeos, mas não sabe como transformá-los em um conteúdo que chame a atenção para divulgar o seu evento ou marca?',
       description:
-        'Registros e publicações de stories em tempo real, com os melhores momentos do seu evento.',
-      image:
-        'https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1000&q=85',
-      imageAlt: 'Público registrando um evento com celulares',
-      deliverables: [
-        'Cobertura do evento',
-        'Stories em tempo real',
-        'Vídeo com os destaques'
-      ]
+        'Nós criamos o roteiro, desenvolvemos a narrativa e editamos seus materiais para produzir vídeos estratégicos que ajudem a divulgar sua marca, seus produtos, serviços ou eventos.',
+      image: 'assets/imagens/servicos/criacao-de-conteudo.jpg',
+      imageAlt: 'Caderno com o planejamento de um conteúdo ao lado de um notebook'
     },
     {
       number: '05',
-      category: 'Criação e produção',
-      title: 'Criação de Conteúdo',
+      category: 'Pós-produção',
+      icon: '✂️',
+      title: 'Edição de Vídeos',
+      question:
+        'Você já gravou seus vídeos, mas precisa de alguém para editar?',
       description:
-        'Desenvolvimento completo de conteúdo em vídeo, da ideia à publicação.',
-      image:
-        'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=85',
-      imageAlt: 'Caderno com anotações e planejamento de ideias',
-      deliverables: [
-        'Criação de roteiro e narrativa',
-        'Produção e edição',
-        'Conteúdo personalizado para sua marca'
-      ]
+        'Envie suas gravações e diga como deseja o resultado. Nós cuidamos da edição e entregamos seus vídeos prontos para publicar.',
+      image: 'assets/imagens/servicos/edicao-de-videos.jpg',
+      imageAlt: 'Notebook com um programa de edição de vídeo aberto'
     }
   ];
 }

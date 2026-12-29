@@ -6,11 +6,10 @@ interface Service {
   category: string;
   icon?: string;
   title: string;
-  question?: string;
+  question: string;
   description: string;
   image: string;
   imageAlt: string;
-  deliverables?: string[];
 }
 
 @Component({
@@ -36,32 +35,24 @@ export class ServicesComponent {
       number: '02',
       category: 'Produção audiovisual',
       title: 'Vídeos Estratégicos',
+      question:
+        'Quer produzir vídeos para divulgar sua empresa, seus produtos, seus eventos ou serviços?',
       description:
-        'Uma produção completa para registrar seu evento e contar a história da sua marca.',
+        'Nós cuidamos de tudo! Criamos os roteiros, fazemos as gravações e entregamos os vídeos editados e prontos para você publicar nas suas redes sociais.',
       image: 'assets/imagens/servicos/videos-estrategicos.jpg',
-      imageAlt: 'Dentista gravando um vídeo com o celular no tripé',
-      deliverables: [
-        '5h30 de captação',
-        'Documento com todo o planejamento das gravações',
-        '1 vídeo geral do evento simples',
-        '1 vídeo sobre a marca',
-        '1 vídeo com entrevistas'
-      ]
+      imageAlt: 'Dentista gravando um vídeo com o celular no tripé'
     },
     {
       number: '03',
       category: 'Estratégia e comunicação',
+      icon: '📱',
       title: 'Social Media',
+      question:
+        'Sua empresa precisa estar nas redes sociais, mas você não tem tempo para cuidar de tudo?',
       description:
-        'Planejamento e produção de conteúdo estratégico para suas redes sociais.',
+        'Nós planejamos, criamos e produzimos os conteúdos do seu Instagram, pensando em estratégias para sua marca alcançar mais pessoas e conquistar novos clientes.',
       image: 'assets/imagens/servicos/social-media.jpg',
-      imageAlt: 'Notebook com calendário de publicações e celular com um perfil de rede social',
-      deliverables: [
-        'Planejamento de conteúdo',
-        'Criação de roteiro',
-        'Captação e edição dos vídeos',
-        'Calendário de publicações'
-      ]
+      imageAlt: 'Notebook com calendário de publicações e celular com um perfil de rede social'
     },
     {
       number: '04',

@@ -45,7 +45,7 @@ export class ServicesComponent {
     {
       number: '03',
       category: 'Estratégia e comunicação',
-      icon: '📱',
+      icon: '',
       title: 'Social Media',
       question:
         'Sua empresa precisa estar nas redes sociais, mas você não tem tempo para cuidar de tudo?',
@@ -57,7 +57,7 @@ export class ServicesComponent {
     {
       number: '04',
       category: 'Criação e produção',
-      icon: '🎬',
+      icon: '',
       title: 'Criação de Conteúdo Estratégico',
       question:
         'Você tem vídeos, mas não sabe como transformá-los em um conteúdo que chame a atenção para divulgar o seu evento ou marca?',
@@ -69,7 +69,7 @@ export class ServicesComponent {
     {
       number: '05',
       category: 'Pós-produção',
-      icon: '✂️',
+      icon: '',
       title: 'Edição de Vídeos',
       question:
         'Você já gravou seus vídeos, mas precisa de alguém para editar?',

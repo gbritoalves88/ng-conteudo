@@ -1,0 +1,61 @@
+<section class="portfolio" id="portfolio">
+  <div class="section-wrap">
+    <div class="portfolio-heading">
+      <div>
+        <span class="eyebrow">PORTFÓLIO</span>
+        <h2>Conheça o nosso <span class="title-accent">trabalho</span></h2>
+        <p>Veja exemplos do que a NG faz em cada serviço.</p>
+      </div>
+
+      <div class="portfolio-arrows" [hidden]="atStart() && atEnd()">
+        <button
+          type="button"
+          aria-label="Ver trabalhos anteriores"
+          [disabled]="atStart()"
+          (click)="move(-1)"
+        >
+          <span aria-hidden="true">←</span>
+        </button>
+        <button
+          type="button"
+          aria-label="Ver próximos trabalhos"
+          [disabled]="atEnd()"
+          (click)="move(1)"
+        >
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+
+    <div
+      #track
+      class="portfolio-track"
+      role="region"
+      aria-label="Carrossel de trabalhos"
+      tabindex="0"
+      (scroll)="updateArrows()"
+    >
+      @for (item of items; track item) {
+        <figure class="portfolio-card">
+          <div class="portfolio-media">
+            @if (item.video) {
+              <video
+                controls
+                playsinline
+                preload="none"
+                [src]="item.video"
+                [poster]="item.image"
+                [attr.aria-label]="'Vídeo de ' + item.service"
+                (play)="pauseOthers($event)"
+              ></video>
+            } @else {
+              <img [src]="item.image" [alt]="item.imageAlt" />
+              <span class="portfolio-soon">Vídeo em breve</span>
+            }
+          </div>
+          <figcaption>{{ item.service }}</figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>

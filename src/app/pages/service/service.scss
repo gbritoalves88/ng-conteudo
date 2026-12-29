@@ -1,0 +1,261 @@
+h1,
+h2 {
+  margin: 0;
+  color: var(--red);
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(32px, 2.9vw, 42px);
+  line-height: 1.15;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* APRESENTAÇÃO */
+
+.intro {
+  position: relative;
+  isolation: isolate;
+  padding-top: 36px;
+  padding-bottom: 90px;
+}
+
+/* Mesmo brilho em degradê dos serviços na página inicial. */
+.intro::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: -380px;
+  width: 1100px;
+  height: 900px;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 207, 138, 0.5),
+    rgba(255, 220, 168, 0.18) 60%,
+    rgba(255, 220, 168, 0)
+  );
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.back {
+  display: inline-block;
+  padding: 8px 0;
+  color: var(--red);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(36px, 6vw, 96px);
+  margin-top: 28px;
+}
+
+.category {
+  color: #c94a00;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 12px 0 20px;
+  font-size: clamp(40px, 4.2vw, 60px);
+  line-height: 1.1;
+}
+
+.question {
+  margin-bottom: 14px;
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 15px 28px;
+  border-radius: 40px;
+  background: var(--button);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(169, 14, 8, 0.2);
+}
+
+.photo {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 28px;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* COMO FUNCIONA */
+
+.steps,
+.ideal,
+.others {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.steps ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  margin-top: 40px;
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  color: var(--orange);
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+h3 {
+  margin: 14px 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* PARA VOCÊ QUE */
+
+.ideal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(36px, 6vw, 96px);
+}
+
+.ideal li {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.ideal li:first-child {
+  padding-top: 6px;
+}
+
+.ideal li:last-child {
+  border-bottom: 0;
+}
+
+/* OUTROS SERVIÇOS */
+
+.others-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  margin-top: 36px;
+}
+
+.others a {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.others img {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 14px;
+  border-radius: 20px;
+}
+
+.others a:hover {
+  color: var(--red);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .intro {
+    padding-top: 18px;
+    padding-bottom: 40px;
+  }
+
+  .intro-grid,
+  .steps ol,
+  .ideal {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .intro-grid {
+    margin-top: 16px;
+  }
+
+  .photo {
+    border-radius: 22px;
+  }
+
+  .steps,
+  .ideal,
+  .others {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .steps ol {
+    margin-top: 28px;
+  }
+
+  .others-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 16px;
+  }
+}

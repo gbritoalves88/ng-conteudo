@@ -8,6 +8,7 @@
   --orange: #ff6a0a;
   --red: #d51d0b;
   --red-dark: #a90e08;
+  --button: #c81a0a;
   --ink: #292929;
   --muted: #55504c;
   --line: #f3dfc7;
@@ -15,20 +16,6 @@
   --font-body: 'DM Sans', sans-serif;
   --font-display: 'Oswald', sans-serif;
   --font-script: 'Caveat', cursive;
-
-  --gradient-main: linear-gradient(
-    110deg,
-    #ffd17a 0%,
-    #ff8a16 48%,
-    #e9270b 100%
-  );
-
-  --gradient-soft: linear-gradient(
-    110deg,
-    #fff5e7 0%,
-    #ffe6c2 52%,
-    #ffb24c 100%
-  );
 }
 
 * {
@@ -42,7 +29,17 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
+  /* Fundo único da página: as seções são transparentes para não criar cortes. */
+  background: linear-gradient(
+    180deg,
+    #fff4e5 0%,
+    #fffaf3 16%,
+    #fffaf3 30%,
+    #fff5e9 50%,
+    #fffaf3 72%,
+    #fff3e2 88%,
+    #ffe3b8 100%
+  );
   color: var(--ink);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
@@ -63,10 +60,23 @@ img {
 
 .section-wrap {
   width: 100%;
-  max-width: 1180px;
+  max-width: 1240px;
   margin: 0 auto;
   padding-left: 28px;
   padding-right: 28px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+/* Final dos títulos em laranja, igual em todas as seções. */
+.title-accent {
+  color: var(--orange);
 }
 
 ::selection {

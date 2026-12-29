@@ -1,7 +1,7 @@
 
 <footer class="footer">
   <div class="footer-inner section-wrap">
-   <a class="footer-brand" href="#inicio" aria-label="NG Conteúdo - início">
+   <a class="footer-brand" routerLink="/" fragment="inicio" aria-label="NG Conteúdo - início">
     <img src="assets/imagens/logoNg.png" alt="NG Conteúdo" />
     </a>
 
@@ -9,9 +9,9 @@
       Ideias reais. Conteúdo com intenção.
     </p>
 
-    <a class="back-top" href="#inicio">
+    <button class="back-top" type="button" (click)="backToTop()">
       Voltar ao topo <span aria-hidden="true">↑</span>
-    </a>
+    </button>
 
     <div class="footer-bottom">
       <span>© 2026 NG Conteúdo. Todos os direitos reservados.</span>

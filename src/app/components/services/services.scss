@@ -1,27 +1,18 @@
 
 .services {
-  padding-top: 75px;
-  background: var(--paper);
+  padding-top: 80px;
 }
 
 .services-heading {
-  padding-top: 15px;
-  padding-bottom: 45px;
-}
-
-.eyebrow {
-  color: var(--red);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
+  padding-bottom: 20px;
 }
 
 .services-heading h2 {
   margin: 15px 0 12px;
   color: var(--red);
   font-family: var(--font-display);
-  font-size: clamp(36px, 5vw, 52px);
-  font-weight: 700;
+  font-size: clamp(36px, 3.4vw, 50px);
+  font-weight: 600;
   line-height: 1.1;
 }
 
@@ -30,56 +21,70 @@
 }
 
 .services-heading p {
-  max-width: 560px;
+  max-width: 640px;
   margin: 0;
   color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
+  font-size: 17px;
+  line-height: 1.75;
 }
 
+/* SERVIÇOS ALTERNADOS */
+
 .service-sections {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
+  overflow-x: clip;
 }
 
 .service-section {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: 33% 67%;
-  min-height: 235px;
-  overflow: hidden;
-  background: linear-gradient(
-    105deg,
-    #fff5e8 0%,
-    #ffedda 52%,
-    #ffd18d 100%
-  );
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(36px, 6vw, 96px);
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 80px 28px;
 }
 
-.service-section.reverse {
-  grid-template-columns: 67% 33%;
+/* Brilho em degradê atrás da foto; passa de um serviço para o outro. */
+.service-section::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: -380px;
+  width: 1100px;
+  height: 900px;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 207, 138, 0.5),
+    rgba(255, 220, 168, 0.18) 60%,
+    rgba(255, 220, 168, 0)
+  );
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.service-section.reverse::before {
+  right: -380px;
+  left: auto;
 }
 
 .service-section.reverse .service-photo {
   order: 2;
 }
 
-.service-section.reverse .service-content {
-  order: 1;
-}
-
 .service-photo {
-  position: relative;
-  min-height: 235px;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: var(--yellow);
+  border-radius: 28px;
 }
 
 .service-photo img {
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 235px;
   object-fit: cover;
   transition: transform 0.6s ease;
 }
@@ -88,142 +93,131 @@
   transform: scale(1.035);
 }
 
-.service-content {
-  display: flex;
-  align-items: flex-start;
-  gap: 22px;
-  padding: 25px clamp(25px, 5vw, 65px);
-}
-
-.service-number {
-  flex: 0 0 auto;
-  width: 4px;
-  height: 38px;
-  margin-top: 3px;
-  background: var(--orange);
-  font-size: 0;
-}
-
 .service-text {
-  max-width: 620px;
+  max-width: 520px;
 }
 
 .service-category {
   display: block;
-  margin-bottom: 5px;
-  color: var(--orange);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1.8px;
+  margin-bottom: 12px;
+  color: #c94a00;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
   text-transform: uppercase;
 }
 
-.service-text h3 {
-  margin: 0 0 9px;
+.service-text h3,
+.service-custom h3 {
+  margin: 0 0 18px;
   color: var(--red);
   font-family: var(--font-display);
-  font-size: clamp(27px, 3.2vw, 39px);
-  font-weight: 700;
+  font-size: clamp(32px, 2.9vw, 42px);
+  font-weight: 600;
   line-height: 1.12;
+  text-wrap: balance;
+}
+
+.service-icon {
+  font-size: 0.75em;
+}
+
+.service-question {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
 }
 
 .service-description {
-  max-width: 470px;
   margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.service-link {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 6px 0;
+  color: var(--red);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.service-link:hover {
+  text-decoration: underline;
+}
+
+/* MONTE SEU SERVIÇO */
+
+.service-custom {
+  padding: 110px 28px 100px;
+  text-align: center;
+}
+
+.service-custom p {
+  max-width: 700px;
+  margin: 0 auto 12px;
   color: var(--ink);
-  font-size: 13px;
-  line-height: 1.65;
+  font-size: 17px;
+  line-height: 1.75;
+  text-wrap: balance;
 }
 
-.service-text ul {
-  display: grid;
-  gap: 5px;
-  margin: 0;
-  padding: 0 0 0 18px;
-  color: var(--ink);
-  font-size: 13px;
-  line-height: 1.45;
-  list-style: none;
+.service-custom-button {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 15px 28px;
+  border-radius: 40px;
+  background: var(--button);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-.service-text li {
-  position: relative;
-}
-
-.service-text li::before {
-  content: '';
-  position: absolute;
-  top: 7px;
-  left: -16px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--orange);
-}
-
-@media (min-width: 1200px) {
-  .service-section {
-    min-height: 250px;
-  }
-
-  .service-photo,
-  .service-photo img {
-    min-height: 250px;
-  }
-
-  .service-content {
-    align-items: center;
-  }
+.service-custom-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(169, 14, 8, 0.2);
 }
 
 @media (max-width: 760px) {
   .services {
-    padding-top: 55px;
+    padding-top: 50px;
   }
 
-  .services-heading {
-    padding-bottom: 30px;
-  }
-
-  .service-section,
-  .service-section.reverse {
+  .service-section {
     grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 40px 28px;
   }
 
-  .service-section.reverse .service-photo,
-  .service-section.reverse .service-content {
+  .service-section::before {
+    top: 30%;
+    left: -330px;
+    width: 760px;
+    height: 700px;
+  }
+
+  .service-section.reverse::before {
+    right: -330px;
+  }
+
+  .service-section.reverse .service-photo {
     order: initial;
   }
 
-  .service-photo,
-  .service-photo img {
-    min-height: 220px;
-    height: 220px;
+  .service-photo {
+    border-radius: 22px;
   }
 
-  .service-content {
-    gap: 15px;
-    padding: 24px 24px 30px;
-  }
-
-  .service-text h3 {
-    font-size: 30px;
-  }
-
-  .service-description,
-  .service-text ul {
-    font-size: 12px;
-  }
-}
-
-@media (max-width: 400px) {
-  .service-photo,
-  .service-photo img {
-    min-height: 190px;
-    height: 190px;
-  }
-
-  .service-content {
-    padding: 22px 18px 26px;
+  .service-custom {
+    padding: 70px 28px;
   }
 }

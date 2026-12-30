@@ -9,5 +9,5 @@ import { Component } from '@angular/core';
 })
 export class ContactComponent {
   protected readonly whatsappUrl =
-    'https://wa.me/5500000000000?text=Ol%C3%A1%2C%20Nat%C3%A1lia!%20Gostaria%20de%20conversar%20sobre%20um%20projeto.';
+    'https://wa.me/5511982710781?text=Ol%C3%A1%2C%20Nat%C3%A1lia!%20Gostaria%20de%20conversar%20sobre%20um%20projeto.';
 }

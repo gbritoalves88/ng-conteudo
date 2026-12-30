@@ -39,6 +39,22 @@
   margin-bottom: 0;
 }
 
+/* Frase de destaque, alternando laranja e vermelho nos tons da arte da NG. */
+.about-text .about-tagline {
+  margin-top: 30px;
+  color: #f95300;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.about-tagline span {
+  color: #c01203;
+}
+
 /* LOGO */
 
 .about-highlight {

@@ -13,18 +13,22 @@ export interface Service {
   imageAlt: string;
   /** Reel do Instagram que aparece no lugar da foto, na página do serviço. */
   reel?: string;
+  /** Números do reel, logo abaixo dele. Copiados à mão dos Insights; não se atualizam sozinhos. */
+  reelStats?: { source: string; items: { value: string; label: string }[] };
   /** Título da lista abaixo (começo e final em laranja); sem ele, "Este serviço é para você que". */
   idealForTitle?: [string, string];
   /** Lista "Este serviço é para você que", na página do serviço. */
   idealFor: string[];
   /** Etapas de "Como funciona", na página do serviço. */
   steps: { title: string; text?: string }[];
+  /** Mostra as etapas como lista simples, sem números (bom para listas longas). */
+  stepsAsList?: boolean;
   /** Parágrafos de "Qual é o diferencial desse serviço?". */
   differential?: string[];
   /** Lista "Informações importantes". */
   notes?: string[];
   /** Chamada final da página, no lugar da chamada padrão do contato. */
-  closing?: { title: string; text: string; button: string };
+  closing?: { title: string; text?: string; button: string };
 }
 
 export const SERVICES: Service[] = [
@@ -105,25 +109,55 @@ export const SERVICES: Service[] = [
       'Nós planejamos, criamos e produzimos os conteúdos do seu Instagram, pensando em estratégias para sua marca alcançar mais pessoas e conquistar novos clientes.',
     image: 'assets/imagens/servicos/social-media.jpg',
     imageAlt: 'Notebook com calendário de publicações e celular com um perfil de rede social',
+    reel: 'https://www.instagram.com/reel/DgLNSAmh3xl/',
+    reelStats: {
+      source: 'Insights do Instagram, janeiro de 2027',
+      items: [
+        { value: '83.726', label: 'visualizações' },
+        { value: '63.397', label: 'visualizadores' },
+        { value: '2,8 mil', label: 'curtidas' },
+        { value: '811', label: 'salvamentos' },
+        { value: '751', label: 'compartilhamentos' }
+      ]
+    },
+    idealForTitle: ['Para quem é', 'esse serviço?'],
     idealFor: [
-      'Sabe que precisa estar nas redes sociais, mas não tem tempo para cuidar de tudo.',
-      'Quer um Instagram com planejamento, e não com posts de última hora.',
-      'Quer alcançar mais pessoas e conquistar novos clientes.'
+      'Empresas que desejam fortalecer sua presença nas redes sociais.',
+      'Empreendedores que não têm tempo para produzir seus próprios conteúdos.',
+      'Marcas que desejam aumentar sua visibilidade e atrair novos clientes.',
+      'Profissionais que desejam construir autoridade em sua área de atuação.',
+      'Negócios que buscam uma comunicação mais profissional, estratégica e consistente.'
     ],
+    stepsAsList: true,
     steps: [
-      {
-        title: 'Conhecemos a sua marca',
-        text: 'Conversamos sobre o seu negócio, o seu público e os seus objetivos.'
-      },
-      {
-        title: 'Planejamos os conteúdos',
-        text: 'Definimos a estratégia e os temas que fazem sentido para o seu Instagram.'
-      },
-      {
-        title: 'Criamos e produzimos',
-        text: 'Transformamos o planejamento em conteúdos para o seu perfil.'
-      }
-    ]
+      { title: 'Entendimento da sua marca, necessidades e objetivos.' },
+      { title: 'Estudo de mercado, público-alvo e concorrentes.' },
+      { title: 'Desenvolvimento do planejamento estratégico mensal.' },
+      { title: 'Criação do calendário de publicações.' },
+      { title: 'Desenvolvimento de ideias e roteiros para vídeos.' },
+      { title: 'Aprovação dos conteúdos pelo cliente.' },
+      { title: 'Captação de fotos e vídeos.' },
+      { title: 'Edição de vídeos.' },
+      { title: 'Criação de posts e carrosséis.' },
+      { title: 'Desenvolvimento de legendas estratégicas.' },
+      { title: 'Programação e publicação dos conteúdos.' },
+      { title: 'Análise de métricas e resultados.' },
+      { title: 'Ajustes estratégicos para melhorar o desempenho dos conteúdos.' }
+    ],
+    differential: [
+      'Não criamos conteúdos apenas para manter suas redes sociais atualizadas. Cada publicação tem um propósito e é pensada estrategicamente para conectar sua marca ao público certo.',
+      'Unimos planejamento, criatividade, produção audiovisual e análise de resultados para desenvolver conteúdos alinhados aos objetivos do seu negócio.'
+    ],
+    notes: [
+      'O serviço é contratado mensalmente.',
+      'O planejamento é personalizado para cada cliente.',
+      'A quantidade de conteúdos varia de acordo com o pacote contratado.',
+      'Os conteúdos são desenvolvidos respeitando a identidade e o posicionamento da sua marca.'
+    ],
+    closing: {
+      title: 'Enquanto você cuida do seu negócio, nós cuidamos da sua presença digital.',
+      button: 'Solicite seu orçamento'
+    }
   },
   {
     number: '04',

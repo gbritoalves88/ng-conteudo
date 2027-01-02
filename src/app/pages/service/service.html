@@ -16,9 +16,25 @@
       </a>
     </div>
 
-    <div class="photo">
-      <img [src]="service().image" [alt]="service().imageAlt" />
-    </div>
+    @if (reelEmbed(); as reelEmbed) {
+      <div class="reel">
+        <div class="reel-player">
+          <iframe
+            [src]="reelEmbed"
+            [title]="'Vídeo de ' + service().title + ' no Instagram'"
+            allow="autoplay; encrypted-media; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <a [href]="service().reel" target="_blank" rel="noopener noreferrer">
+          Ver no Instagram <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    } @else {
+      <div class="photo">
+        <img [src]="service().image" [alt]="service().imageAlt" />
+      </div>
+    }
   </div>
 </section>
 
@@ -28,20 +44,48 @@
     @for (step of service().steps; track step.title) {
       <li>
         <h3>{{ step.title }}</h3>
-        <p>{{ step.text }}</p>
+        @if (step.text) {
+          <p>{{ step.text }}</p>
+        }
       </li>
     }
   </ol>
 </section>
 
-<section class="ideal section-wrap">
-  <h2>Este serviço é <span class="title-accent">para você que</span></h2>
+<section class="split section-wrap">
+  @if (service().idealForTitle; as title) {
+    <h2>{{ title[0] }} <span class="title-accent">{{ title[1] }}</span></h2>
+  } @else {
+    <h2>Este serviço é <span class="title-accent">para você que</span></h2>
+  }
   <ul>
     @for (item of service().idealFor; track item) {
       <li>{{ item }}</li>
     }
   </ul>
 </section>
+
+@if (service().differential; as differential) {
+  <section class="split section-wrap">
+    <h2>Qual é o diferencial <span class="title-accent">desse serviço?</span></h2>
+    <div>
+      @for (text of differential; track text) {
+        <p>{{ text }}</p>
+      }
+    </div>
+  </section>
+}
+
+@if (service().notes; as notes) {
+  <section class="split section-wrap">
+    <h2>Informações <span class="title-accent">importantes</span></h2>
+    <ul>
+      @for (note of notes; track note) {
+        <li>{{ note }}</li>
+      }
+    </ul>
+  </section>
+}
 
 <section class="others section-wrap">
   <h2>Conheça os outros <span class="title-accent">serviços</span></h2>
@@ -55,4 +99,4 @@
   </div>
 </section>
 
-<app-contact />
+<app-contact [closing]="service().closing" />

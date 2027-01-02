@@ -218,24 +218,39 @@ export const SERVICES: Service[] = [
       'Envie suas gravações e diga como deseja o resultado. Nós cuidamos da edição e entregamos seus vídeos prontos para publicar.',
     image: 'assets/imagens/servicos/edicao-de-videos.jpg',
     imageAlt: 'Notebook com um programa de edição de vídeo aberto',
+    reel: 'https://www.instagram.com/reel/DhghTksSUgk/',
+    idealForTitle: ['Para quem é', 'esse serviço?'],
     idealFor: [
-      'Já gravou seus vídeos e precisa de alguém para editar.',
-      'Sabe o resultado que quer, mas não tem tempo ou não domina a edição.',
-      'Quer receber o vídeo pronto, só para publicar.'
+      'Criadores de conteúdo que gravam seus próprios vídeos.',
+      'Empresas que já possuem materiais gravados.',
+      'Influenciadores digitais que precisam de suporte na edição.',
+      'Profissionais que produzem conteúdos para suas redes sociais.',
+      'Pessoas que desejam economizar tempo e ter vídeos com acabamento profissional.'
     ],
+    stepsAsList: true,
     steps: [
-      {
-        title: 'Você envia as gravações',
-        text: 'Mande os vídeos que você já gravou.'
-      },
-      {
-        title: 'Diga como quer o resultado',
-        text: 'Conte o estilo que imagina e, se tiver, mostre referências.'
-      },
-      {
-        title: 'Receba pronto',
-        text: 'Cuidamos da edição e entregamos seus vídeos prontos para publicar.'
-      }
-    ]
+      { title: 'Entendimento das necessidades e preferências do cliente.' },
+      { title: 'Recebimento dos materiais gravados.' },
+      { title: 'Alinhamento das referências e orientações para edição.' },
+      { title: 'Seleção e organização das imagens.' },
+      { title: 'Cortes, transições e ajustes de imagem e áudio.' },
+      { title: 'Inserção de legendas, trilhas sonoras e elementos visuais.' },
+      { title: 'Finalização e entrega do vídeo.' }
+    ],
+    differential: [
+      'Cada edição é personalizada de acordo com suas preferências, referências e identidade visual.',
+      'Nosso objetivo é valorizar suas gravações, tornando seus vídeos mais dinâmicos, atrativos e profissionais.'
+    ],
+    notes: [
+      'O serviço é realizado de forma remota.',
+      'Os materiais e as orientações são fornecidos pelo cliente.',
+      'Não inclui captação de imagens, planejamento estratégico ou criação de roteiros.',
+      'O serviço pode ser contratado de forma avulsa ou em pacotes de vídeos.'
+    ],
+    closing: {
+      title: 'Você grava, nós editamos!',
+      text: 'Mais praticidade para sua rotina e qualidade para seus conteúdos.',
+      button: 'Solicite seu orçamento'
+    }
   }
 ];

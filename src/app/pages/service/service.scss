@@ -130,10 +130,49 @@ img {
   object-fit: cover;
 }
 
+/* VÍDEO DO INSTAGRAM */
+
+.reel {
+  justify-self: center;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.reel-player {
+  position: relative;
+  /* Cabeçalho do Instagram (54px) + vídeo em 4:5; o restante do player fica cortado. */
+  padding-bottom: calc(54px + 125%);
+  overflow: hidden;
+  border-radius: 20px;
+  background: white;
+}
+
+.reel iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 760px;
+  border: 0;
+}
+
+.reel a {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--red);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.reel a:hover {
+  text-decoration: underline;
+}
+
 /* COMO FUNCIONA */
 
 .steps,
-.ideal,
+.split,
 .others {
   padding-top: 80px;
   padding-bottom: 80px;
@@ -167,27 +206,31 @@ h3 {
   line-height: 1.3;
 }
 
-/* PARA VOCÊ QUE */
+/* TÍTULO À ESQUERDA, TEXTO À DIREITA */
 
-.ideal {
+.split {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(36px, 6vw, 96px);
 }
 
-.ideal li {
+.split li {
   padding: 20px 0;
   border-bottom: 1px solid var(--line);
   font-size: 18px;
   line-height: 1.6;
 }
 
-.ideal li:first-child {
+.split li:first-child {
   padding-top: 6px;
 }
 
-.ideal li:last-child {
+.split li:last-child {
   border-bottom: 0;
+}
+
+.split p + p {
+  margin-top: 16px;
 }
 
 /* OUTROS SERVIÇOS */
@@ -230,7 +273,7 @@ a:focus-visible {
 
   .intro-grid,
   .steps ol,
-  .ideal {
+  .split {
     grid-template-columns: 1fr;
     gap: 28px;
   }
@@ -244,7 +287,7 @@ a:focus-visible {
   }
 
   .steps,
-  .ideal,
+  .split,
   .others {
     padding-top: 40px;
     padding-bottom: 40px;

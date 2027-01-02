@@ -11,10 +11,20 @@ export interface Service {
   description: string;
   image: string;
   imageAlt: string;
+  /** Reel do Instagram que aparece no lugar da foto, na página do serviço. */
+  reel?: string;
+  /** Título da lista abaixo (começo e final em laranja); sem ele, "Este serviço é para você que". */
+  idealForTitle?: [string, string];
   /** Lista "Este serviço é para você que", na página do serviço. */
   idealFor: string[];
   /** Etapas de "Como funciona", na página do serviço. */
-  steps: { title: string; text: string }[];
+  steps: { title: string; text?: string }[];
+  /** Parágrafos de "Qual é o diferencial desse serviço?". */
+  differential?: string[];
+  /** Lista "Informações importantes". */
+  notes?: string[];
+  /** Chamada final da página, no lugar da chamada padrão do contato. */
+  closing?: { title: string; text: string; button: string };
 }
 
 export const SERVICES: Service[] = [
@@ -128,25 +138,38 @@ export const SERVICES: Service[] = [
       'Nós criamos o roteiro, desenvolvemos a narrativa e editamos seus materiais para produzir vídeos estratégicos que ajudem a divulgar sua marca, seus produtos, serviços ou eventos.',
     image: 'assets/imagens/servicos/criacao-de-conteudo.jpg',
     imageAlt: 'Caderno com o planejamento de um conteúdo ao lado de um notebook',
+    reel: 'https://www.instagram.com/reel/DYmt3-OhKUb/',
+    idealForTitle: ['Para quem é', 'esse serviço?'],
     idealFor: [
-      'Já tem vídeos guardados, mas não sabe como aproveitá-los.',
-      'Quer chamar a atenção para a sua marca ou para o seu evento.',
-      'Precisa de um roteiro que dê sentido ao material que já existe.'
+      'Organizadores de eventos que desejam divulgar suas próximas edições.',
+      'Marcas que querem divulgar seus produtos ou lançamentos.',
+      'Empresas que desejam apresentar seus serviços.',
+      'Profissionais que precisam divulgar cursos, palestras ou projetos.',
+      'Pessoas que já possuem materiais gravados, mas precisam de ajuda para transformá-los em conteúdos estratégicos.'
     ],
     steps: [
-      {
-        title: 'Você envia seus materiais',
-        text: 'Vemos o que você já tem e entendemos o que quer divulgar.'
-      },
-      {
-        title: 'Criamos a narrativa',
-        text: 'Escrevemos o roteiro e definimos como contar essa história.'
-      },
-      {
-        title: 'Editamos o conteúdo',
-        text: 'Transformamos seus materiais em vídeos estratégicos para a sua divulgação.'
-      }
-    ]
+      { title: 'Entendemos seu objetivo' },
+      { title: 'Análise dos materiais' },
+      { title: 'Criação do roteiro estratégico' },
+      { title: 'Aprovação do roteiro' },
+      { title: 'Edição do vídeo' },
+      { title: 'Entrega' }
+    ],
+    differential: [
+      'Mais do que editar um vídeo, pensamos em o que comunicar, como comunicar e para quem comunicar.',
+      'Cada conteúdo é desenvolvido de acordo com o seu objetivo, seja aumentar a visibilidade, gerar engajamento, atrair clientes ou incentivar vendas.'
+    ],
+    notes: [
+      'O serviço é realizado de forma remota.',
+      'As fotos e os vídeos são fornecidos pelo cliente.',
+      'Não inclui captação presencial de imagens.',
+      'Cada conteúdo é desenvolvido de forma personalizada.'
+    ],
+    closing: {
+      title: 'Já tem os materiais?',
+      text: 'Nós temos a estratégia para transformá-los em conteúdo!',
+      button: 'Solicite seu orçamento'
+    }
   },
   {
     number: '05',

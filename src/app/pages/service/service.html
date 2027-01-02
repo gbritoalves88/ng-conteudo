@@ -38,7 +38,22 @@
   </div>
 </section>
 
-<section class="steps section-wrap">
+@if (service().reelStats; as stats) {
+  <section class="stats section-wrap">
+    <h2>O resultado <span class="title-accent">deste vídeo</span></h2>
+    <dl>
+      @for (stat of stats.items; track stat.label) {
+        <div>
+          <dt>{{ stat.label }}</dt>
+          <dd>{{ stat.value }}</dd>
+        </div>
+      }
+    </dl>
+    <p>Fonte: {{ stats.source }}.</p>
+  </section>
+}
+
+<section class="steps section-wrap" [class.as-list]="service().stepsAsList">
   <h2>Como <span class="title-accent">funciona</span></h2>
   <ol>
     @for (step of service().steps; track step.title) {

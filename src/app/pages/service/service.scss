@@ -169,6 +169,42 @@ img {
   text-decoration: underline;
 }
 
+/* NÚMEROS DO VÍDEO */
+
+.stats {
+  padding-bottom: 80px;
+}
+
+.stats dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px clamp(32px, 5vw, 72px);
+  margin: 28px 0 20px;
+}
+
+.stats div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.stats dt {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.stats dd {
+  margin: 0;
+  color: var(--red);
+  font-family: var(--font-display);
+  font-size: clamp(36px, 3.6vw, 50px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.stats p {
+  font-size: 14px;
+}
+
 /* COMO FUNCIONA */
 
 .steps,
@@ -204,6 +240,30 @@ h3 {
   font-size: 20px;
   font-weight: 700;
   line-height: 1.3;
+}
+
+/* Lista longa: duas colunas, sem números. */
+.steps.as-list ol {
+  display: block;
+  columns: 2;
+  column-gap: clamp(36px, 6vw, 96px);
+}
+
+.as-list li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  break-inside: avoid;
+}
+
+.as-list li::before {
+  content: none;
+}
+
+.as-list h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
 }
 
 /* TÍTULO À ESQUERDA, TEXTO À DIREITA */
@@ -280,6 +340,19 @@ a:focus-visible {
 
   .intro-grid {
     margin-top: 16px;
+  }
+
+  .steps.as-list ol {
+    columns: 1;
+  }
+
+  .stats {
+    padding-bottom: 40px;
+  }
+
+  .stats dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 
   .photo {

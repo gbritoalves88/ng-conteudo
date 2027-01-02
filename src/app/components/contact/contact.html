@@ -6,7 +6,9 @@
     @if (closing(); as closing) {
       <h2>{{ closing.title }}</h2>
 
-      <p>{{ closing.text }}</p>
+      @if (closing.text) {
+        <p>{{ closing.text }}</p>
+      }
     } @else {
       <h2>
         Vamos levar a sua marca
